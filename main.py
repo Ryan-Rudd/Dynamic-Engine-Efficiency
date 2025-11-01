@@ -138,17 +138,9 @@ Examples:
                 print("\nGenerating plots...")
                 plotter = Plotter()
                 
-                plot_file = output_dir / "performance_curves.png"
-                plotter.plot_performance_curves(results, str(plot_file), show=False)
-                print(f"  - Performance curves: {plot_file}")
-                
-                plot_file = output_dir / "efficiency_curves.png"
-                plotter.plot_efficiency_curves(results, str(plot_file), show=False)
-                print(f"  - Efficiency curves: {plot_file}")
-                
-                plot_file = output_dir / "ecu_curves.png"
-                plotter.plot_ecu_curves(results, str(plot_file), show=False)
-                print(f"  - ECU curves: {plot_file}")
+                plot_file = output_dir / "complete_analysis.png"
+                plotter.plot_all_static_curves(results, str(plot_file), show=False)
+                print(f"  - Complete analysis: {plot_file}")
             
             # Export data
             if not args.no_export:

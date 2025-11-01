@@ -4,7 +4,7 @@ from .fuel_control import FuelController
 from .ignition_control import IgnitionController
 from .boost_control import BoostController
 from .sensors import SensorSimulator
-from .lookup_tables import LookupTable2D
+from .lookup_tables import LookupTableInterpolator
 from .pid_controller import PIDController
 
 __all__ = [
@@ -12,7 +12,7 @@ __all__ = [
     "IgnitionController",
     "BoostController",
     "SensorSimulator",
-    "LookupTable2D",
+    "LookupTableInterpolator",
     "PIDController",
 ]
 

@@ -200,8 +200,8 @@ class EngineSimGUI:
                 if self.plot_var.get():
                     self.log_output("\nGenerating plots...")
                     plotter = Plotter()
-                    plotter.plot_performance_curves(results, show=False)
-                    self.log_output("Plots displayed")
+                    plotter.plot_all_static_curves(results, show=False)
+                    self.log_output("All plots displayed in single window")
                 
             elif mode == "dynamic":
                 history, metrics = self.simulator.run_dynamic_simulation(

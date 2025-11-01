@@ -1,6 +1,6 @@
 """Top speed calculation."""
 
-from scipy.optimize import fsolve
+import numpy as np
 
 from config.vehicle_config import VehicleConfig
 from vehicle.drivetrain import DrivetrainCalculator
@@ -80,12 +80,28 @@ class TopSpeedCalculator:
             
             return power_avail - power_required - rolling_power
         
-        # Solve for equilibrium speed
+        # Solve for equilibrium speed using simple iterative method
         # Start guess based on max power
         speed_guess_ms = (max_power_kw * 1000 / (0.5 * 1.225 * self.config.drag_coefficient * self.config.frontal_area_m2)) ** (1/3)
         
+        # Simple Newton-like iteration to find equilibrium
         try:
-            top_speed_ms = fsolve(power_balance, speed_guess_ms)[0]
+            top_speed_ms = speed_guess_ms
+            for _ in range(20):  # Max 20 iterations
+                error = power_balance(top_speed_ms)
+                if abs(error) < 0.1:  # Convergence threshold
+                    break
+                
+                # Approximate derivative using finite difference
+                h = 0.1
+                error_plus = power_balance(top_speed_ms + h)
+                derivative = (error_plus - error) / h
+                
+                if abs(derivative) > 1e-10:
+                    top_speed_ms = top_speed_ms - error / derivative
+                    top_speed_ms = max(0, top_speed_ms)  # Ensure non-negative
+                else:
+                    break
         except:
             # Fallback: use max power estimate
             top_speed_ms = speed_guess_ms

@@ -20,6 +20,107 @@ class Plotter:
         """
         self.figsize = figsize
     
+    def plot_all_static_curves(
+        self,
+        results: List[StaticResult],
+        save_path: Optional[str] = None,
+        show: bool = True
+    ):
+        """
+        Plot all static analysis curves in a single figure.
+        
+        Args:
+            results: List of static analysis results
+            save_path: Optional path to save figure
+            show: Whether to display plot
+        """
+        # Create figure with multiple subplots
+        fig = plt.figure(figsize=(16, 12))
+        gs = fig.add_gridspec(3, 2, hspace=0.3, wspace=0.3)
+        
+        rpm = [r.rpm for r in results]
+        torque = [r.brake_torque_nm for r in results]
+        power_kw = [r.power_kw for r in results]
+        power_hp = [r.power_hp for r in results]
+        ve = [r.volumetric_efficiency for r in results]
+        bsfc = [r.bsfc_g_per_kwh for r in results]
+        thermal_eff = [r.thermal_efficiency for r in results]
+        afr = [r.target_afr for r in results]
+        timing = [r.ignition_timing_deg for r in results]
+        boost = [r.boost_psi for r in results]
+        
+        # Row 1: Performance
+        ax1 = fig.add_subplot(gs[0, 0])
+        ax1.plot(rpm, torque, 'b-', linewidth=2, label='Torque')
+        ax1.set_ylabel('Torque (Nm)', fontsize=11)
+        ax1.grid(True, alpha=0.3)
+        ax1.legend()
+        ax1.set_title('Torque Curve', fontsize=12, fontweight='bold')
+        
+        ax2 = fig.add_subplot(gs[0, 1])
+        ax2.plot(rpm, power_kw, 'r-', linewidth=2, label='Power (kW)')
+        ax2_twin = ax2.twinx()
+        ax2_twin.plot(rpm, power_hp, 'g--', linewidth=2, label='Power (HP)', alpha=0.7)
+        ax2.set_ylabel('Power (kW)', fontsize=11, color='r')
+        ax2_twin.set_ylabel('Power (HP)', fontsize=11, color='g')
+        ax2.grid(True, alpha=0.3)
+        ax2.legend(loc='upper left')
+        ax2_twin.legend(loc='upper right')
+        ax2.set_title('Power Curve', fontsize=12, fontweight='bold')
+        
+        # Row 2: Efficiency
+        ax3 = fig.add_subplot(gs[1, 0])
+        ax3.plot(rpm, ve, 'b-', linewidth=2, label='Volumetric Efficiency')
+        ax3.set_ylabel('VE', fontsize=11)
+        ax3.grid(True, alpha=0.3)
+        ax3.legend()
+        ax3.set_title('Volumetric Efficiency', fontsize=12, fontweight='bold')
+        
+        ax4 = fig.add_subplot(gs[1, 1])
+        ax4.plot(rpm, bsfc, 'r-', linewidth=2, label='BSFC')
+        ax4_twin = ax4.twinx()
+        ax4_twin.plot(rpm, thermal_eff, 'g--', linewidth=2, label='Thermal Eff', alpha=0.7)
+        ax4.set_xlabel('RPM', fontsize=11)
+        ax4.set_ylabel('BSFC (g/kWh)', fontsize=11, color='r')
+        ax4_twin.set_ylabel('Thermal Efficiency', fontsize=11, color='g')
+        ax4.grid(True, alpha=0.3)
+        ax4.legend(loc='upper left')
+        ax4_twin.legend(loc='upper right')
+        ax4.set_title('Efficiency Metrics', fontsize=12, fontweight='bold')
+        
+        # Row 3: ECU Control
+        ax5 = fig.add_subplot(gs[2, 0])
+        ax5.plot(rpm, afr, 'b-', linewidth=2, label='AFR')
+        ax5.axhline(y=14.7, color='r', linestyle='--', alpha=0.5, label='Stoich')
+        ax5.set_xlabel('RPM', fontsize=11)
+        ax5.set_ylabel('AFR', fontsize=11)
+        ax5.grid(True, alpha=0.3)
+        ax5.legend()
+        ax5.set_title('Air-Fuel Ratio', fontsize=12, fontweight='bold')
+        
+        ax6 = fig.add_subplot(gs[2, 1])
+        ax6.plot(rpm, timing, 'g-', linewidth=2, label='Timing')
+        ax6.set_xlabel('RPM', fontsize=11)
+        ax6.set_ylabel('Timing (deg BTDC)', fontsize=11)
+        ax6.grid(True, alpha=0.3)
+        ax6.legend()
+        ax6.set_title('Ignition Timing', fontsize=12, fontweight='bold')
+        
+        # Add boost plot if any boost is present
+        if any(b > 0.1 for b in boost):
+            ax6.plot(rpm, boost, 'm--', linewidth=2, label='Boost', alpha=0.7)
+            ax6.legend()
+        
+        fig.suptitle('Engine Simulation - Complete Analysis', fontsize=16, fontweight='bold', y=0.98)
+        
+        if save_path:
+            plt.savefig(save_path, dpi=150, bbox_inches='tight')
+        
+        if show:
+            plt.show()
+        else:
+            plt.close(fig)
+    
     def plot_performance_curves(
         self,
         results: List[StaticResult],
@@ -67,7 +168,7 @@ class Plotter:
         if show:
             plt.show()
         else:
-            plt.close()
+            plt.close(fig)
     
     def plot_efficiency_curves(
         self,
@@ -116,7 +217,7 @@ class Plotter:
         if show:
             plt.show()
         else:
-            plt.close()
+            plt.close(fig)
     
     def plot_ecu_curves(
         self,
@@ -168,7 +269,7 @@ class Plotter:
         if show:
             plt.show()
         else:
-            plt.close()
+            plt.close(fig)
     
     def plot_dynamic_run(
         self,
