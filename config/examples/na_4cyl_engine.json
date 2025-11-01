@@ -1,0 +1,107 @@
+{
+  "engine": {
+    "cylinder_count": 4,
+    "bore_mm": 89.0,
+    "stroke_mm": 80.0,
+    "compression_ratio": 11.5,
+    "valve_count_per_cylinder": 4,
+    "cam_lift_mm": 12.0,
+    "cam_duration_deg": 260,
+    "cam_phasing_deg": 5,
+    "intake_manifold_volume_l": 4.2,
+    "exhaust_primary_length_mm": 700,
+    "exhaust_primary_diameter_mm": 45,
+    "crankshaft_inertia_kgm2": 0.45,
+    "piston_mass_g": 280,
+    "connecting_rod_ratio": 1.7,
+    "cooling_efficiency_percent": 90
+  },
+  "ecu": {
+    "fuel": {
+      "injector_flow_rate_ccmin": 280,
+      "fuel_pressure_bar": 3.5,
+      "fuel_octane_rating": 91,
+      "afr_target_map": {
+        "rpm_points": [1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000],
+        "load_points": [0.2, 0.4, 0.6, 0.8, 1.0],
+        "values": [
+          [14.7, 14.7, 14.6, 14.5, 14.2],
+          [14.7, 14.7, 14.5, 14.3, 14.0],
+          [14.7, 14.7, 14.5, 14.2, 13.8],
+          [14.7, 14.6, 14.3, 14.0, 13.5],
+          [14.7, 14.6, 14.2, 13.8, 13.2],
+          [14.7, 14.6, 14.0, 13.5, 13.0],
+          [14.7, 14.6, 14.0, 13.5, 12.8],
+          [14.7, 14.6, 14.0, 13.5, 12.8]
+        ]
+      }
+    },
+    "ignition": {
+      "ignition_advance_map": {
+        "rpm_points": [1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000],
+        "load_points": [0.2, 0.4, 0.6, 0.8, 1.0],
+        "values": [
+          [8, 10, 12, 14, 16],
+          [10, 14, 18, 22, 24],
+          [14, 18, 24, 28, 30],
+          [16, 22, 28, 32, 34],
+          [18, 26, 32, 36, 38],
+          [20, 28, 34, 38, 40],
+          [20, 30, 36, 40, 42],
+          [20, 30, 36, 40, 44]
+        ]
+      },
+      "knock_retard_map": {
+        "rpm_points": [3000, 4000, 5000, 6000, 7000],
+        "load_points": [0.8, 1.0],
+        "values": [
+          [3, 5],
+          [4, 7],
+          [5, 9],
+          [6, 11],
+          [8, 14]
+        ]
+      },
+      "knock_threshold": 0.90,
+      "idle_timing_deg": 8,
+      "cranking_timing_deg": 5
+    },
+    "boost": {
+      "boost_target_psi": 0.0,
+      "wastegate_base_duty_percent": 0,
+      "turbo_spool_rate_1s": 0,
+      "turbo_efficiency_map": {
+        "pressure_ratios": [1.0],
+        "flow_rates_g_s": [0],
+        "efficiency_values": [[1.0]]
+      },
+      "intercooler_efficiency_percent": 0,
+      "wastegate_creep_offset": 0
+    },
+    "system": {
+      "ecu_voltage_v": 14.0,
+      "closed_loop_mode": true,
+      "pid_gains": {"kp": 0.75, "ki": 0.05, "kd": 0.08},
+      "sampling_rate_hz": 100
+    }
+  },
+  "vehicle": {
+    "gear_ratios": [3.82, 2.20, 1.52, 1.14, 0.93, 0.75],
+    "final_drive_ratio": 4.10,
+    "drivetrain_loss_percent": 12,
+    "tire_radius_m": 0.31,
+    "vehicle_mass_kg": 1250,
+    "drag_coefficient": 0.30,
+    "frontal_area_m2": 1.95,
+    "rolling_resistance_coefficient": 0.012,
+    "downforce_coefficient": 0.03,
+    "weight_distribution_front_percent": 65
+  },
+  "environment": {
+    "ambient_temperature_c": 20,
+    "barometric_pressure_kpa": 101.325,
+    "humidity_percent": 50,
+    "fuel_temperature_c": 25
+  }
+}
+
